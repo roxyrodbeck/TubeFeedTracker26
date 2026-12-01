@@ -45,9 +45,7 @@ export default function Home() {
             <div className="flex justify-end items-center mb-6">
               <div className="flex items-center gap-1">
                 <Link
-                  href="https://tubefeedtracker-about.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/about"
                   className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-1 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100"
                   title="Learn more about this application"
                 >
@@ -113,9 +111,7 @@ export default function Home() {
               <p className="text-sm text-gray-500 dark:text-gray-400">Copyright 2026, Roxana Rodriguez-Becker</p>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
                 <a
-                  href="https://tubefeedtracker-about.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/about"
                   className="text-blue-600 dark:text-blue-400 hover:underline"
                 >
                   About

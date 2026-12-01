@@ -1,6 +1,7 @@
 import type React from "react"
 import { Inter } from "next/font/google"
 import Script from "next/script"
+import Link from "next/link"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { AuthHeader } from "@/components/auth-header"
@@ -32,6 +33,11 @@ export default function RootLayout({
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <AuthHeader />
+          <nav aria-label="Main navigation" className="relative z-10 mx-auto flex max-w-4xl flex-wrap justify-center gap-6 px-4 py-3 text-sm font-medium text-blue-700 dark:text-blue-300">
+            <Link className="hover:underline" href="/">Calculator</Link>
+            <Link className="hover:underline" href="/resources">Resources</Link>
+            <Link className="hover:underline" href="/about">About</Link>
+          </nav>
           {children}
           <RegisterSW />
         </ThemeProvider>

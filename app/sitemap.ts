@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: "https://tubefeedrate.com/" }]
+  return ["/", "/resources", "/about"].map((path) => ({
+    url: `https://tubefeedrate.com${path}`,
+  }))
 }
