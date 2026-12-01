@@ -36,8 +36,8 @@ export function AuthHeader() {
   const displayName = user?.user_metadata?.full_name || user?.email
 
   return (
-    <header className="w-full">
-      <div className="max-w-4xl mx-auto px-4 py-4 flex justify-end gap-2">
+    <header className="relative z-10 w-full">
+      <div className="max-w-4xl mx-auto px-4 pt-2 pb-1 flex flex-wrap justify-end gap-2">
         {loading ? null : user ? (
           <>
             <span className="text-sm text-gray-700 dark:text-gray-300 flex items-center mr-1">

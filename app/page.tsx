@@ -17,7 +17,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 relative">
+    <div className="flex items-start justify-center px-3 pb-4 pt-1 relative sm:px-4">
       <div className="fixed inset-0 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-900 dark:to-gray-800" />
       <div
         className="fixed inset-0 bg-cover bg-center opacity-60 dark:opacity-40"
@@ -41,8 +41,8 @@ export default function Home() {
       />
       <main className="w-full max-w-4xl relative z-10">
         <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden backdrop-blur-sm">
-          <div className="p-6">
-            <div className="flex justify-end items-center mb-6">
+          <div className="p-4 sm:p-5">
+            <div className="flex justify-end items-center mb-2">
               <div className="flex items-center gap-1">
                 <Link
                   href="/about"
@@ -76,9 +76,9 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="text-center mb-6">
+            <div className="text-center mb-4">
               <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Tube Feed Tracker: Tube Feed Rate Calculator</h1>
-              <p className="mt-3 text-gray-600 dark:text-gray-300">
+              <p className="mt-2 text-gray-600 dark:text-gray-300">
                 Calculate tube feeding volume, duration, or rate in mL/hour. Explore enteral formulas
                 and keep a feeding log in one place.
               </p>
@@ -86,17 +86,9 @@ export default function Home() {
 
             <MainTabs sessionId={sessionId} />
 
-            <div className="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700">
+            <div className="mt-4 pt-3 border-t border-gray-200 dark:border-gray-700">
               <p className="text-sm text-gray-500 dark:text-gray-400">Copyright 2026, Roxana Rodriguez-Becker</p>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                <a
-                  href="/about"
-                  className="text-blue-600 dark:text-blue-400 hover:underline"
-                >
-                  About
-                </a>{" "}
-                this Web App
-              </p>
+
             </div>
           </div>
         </div>
