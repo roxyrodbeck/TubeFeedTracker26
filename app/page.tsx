@@ -6,7 +6,7 @@ import { MainTabs } from "@/components/main-tabs"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { PWAInstallPrompt } from "@/components/pwa-install-prompt"
 import { useSessionTracking } from "@/hooks/use-session-tracking"
-import { Info } from "lucide-react"
+import { Info, CircleHelp } from "lucide-react"
 
 export default function Home() {
   const [isDarkMode, setIsDarkMode] = useState(false)
@@ -52,6 +52,14 @@ export default function Home() {
                   <Info className="h-5 w-5" />
                   <span className="text-sm font-medium hidden sm:inline">About</span>
                 </Link>
+                <Link
+                  href="/resources#calculator-help"
+                  className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-1 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100"
+                  title="Help using the calculator"
+                >
+                  <CircleHelp aria-hidden="true" className="h-5 w-5" />
+                  <span className="text-sm font-medium">Help</span>
+                </Link>
                 <ThemeToggle isDarkMode={isDarkMode} toggleDarkMode={toggleDarkMode} />
                 
                 {/* <Link
@@ -77,35 +85,6 @@ export default function Home() {
             </div>
 
             <MainTabs sessionId={sessionId} />
-
-            <section aria-labelledby="calculator-help" className="mt-8 space-y-4 text-gray-700 dark:text-gray-300">
-              <h2 id="calculator-help" className="text-xl font-semibold text-gray-900 dark:text-white">
-                Using the tube feed calculator
-              </h2>
-              <p>
-                Tube Feed Tracker was created by Roxana Rodriguez-Becker to help families and caregivers
-                work with tube feeding calculations. Use the volume, duration, and rate from your care
-                team’s feeding plan. The calculator handles the arithmetic; it does not determine an
-                appropriate feeding prescription.
-              </p>
-              <h3 className="font-semibold">How is tube feeding rate calculated?</h3>
-              <p>
-                Rate in mL/hour = total volume in mL ÷ feeding time in hours. Enter any two values in
-                the calculator to find the third. To find volume, multiply rate by time. To find time,
-                divide volume by rate.
-              </p>
-              <h3 className="font-semibold">What else can I do with Tube Feed Tracker?</h3>
-              <p>
-                The Formulas tab lets you explore enteral formula information. The Log tab helps you
-                record calculations. These tools support organization and discussion with your care team.
-              </p>
-              <h3 className="font-semibold">Does this tool replace advice from my care team?</h3>
-              <p>
-                No. Follow your clinician or dietitian’s instructions for formula, volume, rate, and
-                schedule. Confirm results with your care team before changing a feeding plan, including
-                when using the weight-based calculator.
-              </p>
-            </section>
 
             <div className="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700">
               <p className="text-sm text-gray-500 dark:text-gray-400">Copyright 2026, Roxana Rodriguez-Becker</p>
