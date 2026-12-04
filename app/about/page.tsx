@@ -50,7 +50,7 @@ export default function AboutPage() {
       <h2>We value your feedback</h2>
       <p>Tube Feed Tracker represents an ongoing commitment to solving real-world challenges through web development. Feedback from families and healthcare providers helps shape its development.</p>
       <p>Please feel free to <a href="mailto:roxy.rodriguez@gmail.com">reach out</a> with questions, comments, or suggestions.</p>
-      <p>Created by Roxana Rodriguez-Becker. Read the <Link href="/resources">tube feed calculation guide</Link> for a walkthrough of the calculator’s math.</p>
+      <p>Created by Roxana Rodriguez-Becker. Read the <Link href="/resources/how-to-calculate-tube-feed-rate">tube feed calculation guide</Link> for a walkthrough of the calculator’s math.</p>
     </main>
   )
 }
