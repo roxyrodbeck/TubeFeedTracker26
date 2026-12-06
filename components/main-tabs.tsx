@@ -85,7 +85,7 @@ export function MainTabs({ sessionId }: MainTabsProps) {
           <div className="text-center">
             <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Tube Feed Rate Calculator</h2>
             <p className="text-gray-600 dark:text-gray-300">
-              Enter any two pieces of information and click "Calculate".
+              Enter two values, then select Calculate.
             </p>
           </div>
           <Calculator

@@ -79,8 +79,8 @@ export default function Home() {
             <div className="text-center mb-4">
               <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Tube Feed Tracker: Tube Feed Rate Calculator</h1>
               <p className="mt-2 text-gray-600 dark:text-gray-300">
-                Calculate tube feeding volume, duration, or rate in mL/hour. Explore enteral formulas
-                and keep a feeding log in one place.
+                Calculate tube feeding rate (mL/hr), volume (mL), or duration (hours). Enter any two
+                values from your feeding plan to find the third.
               </p>
             </div>
 
