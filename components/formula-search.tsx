@@ -23,6 +23,15 @@ interface Formula {
   fiberContent?: string
   specialFeatures?: string[]
   verified?: boolean
+  dataOrigin?: "catalog" | "ai"
+  manufacturerReference?: {
+    label: string
+    url?: string
+    documentUrl?: string
+    checkedAt?: string
+    note?: string
+    nutritionChecked?: boolean
+  }
 }
 
 interface FormulaSearchProps {
@@ -54,7 +63,7 @@ export function FormulaSearch({ onFormulaSelect, sessionId }: FormulaSearchProps
 
   const getCachedResults = (searchQuery: string): Formula[] | null => {
     try {
-      const cache = JSON.parse(localStorage.getItem("formula-search-cache") || "{}")
+      const cache = JSON.parse(localStorage.getItem("formula-search-cache-v2") || "{}")
       const key = searchQuery.trim().toLowerCase()
       return cache[key] || null
     } catch {
@@ -64,9 +73,9 @@ export function FormulaSearch({ onFormulaSelect, sessionId }: FormulaSearchProps
 
   const setCachedResults = (searchQuery: string, formulas: Formula[]) => {
     try {
-      const cache = JSON.parse(localStorage.getItem("formula-search-cache") || "{}")
+      const cache = JSON.parse(localStorage.getItem("formula-search-cache-v2") || "{}")
       cache[searchQuery.trim().toLowerCase()] = formulas
-      localStorage.setItem("formula-search-cache", JSON.stringify(cache))
+      localStorage.setItem("formula-search-cache-v2", JSON.stringify(cache))
     } catch {
       // localStorage full or unavailable - no-op
     }
@@ -219,14 +228,17 @@ export function FormulaSearch({ onFormulaSelect, sessionId }: FormulaSearchProps
 
       <div className="space-y-3">
         {results.map((formula, index) => (
-          <Card key={index} className={`hover:shadow-md transition-shadow ${formula.verified === false ? "border-amber-300 dark:border-amber-700" : ""}`}>
+          <Card key={index} className="hover:shadow-md transition-shadow border-amber-300 dark:border-amber-700">
             <CardHeader className="pb-3">
-              {formula.verified === false && (
-                <div className="flex items-center gap-1.5 mb-2 text-amber-700 dark:text-amber-400">
+              <div className="flex items-center gap-1.5 mb-2 text-amber-700 dark:text-amber-400">
                   <AlertTriangle className="h-4 w-4" />
-                  <span className="text-xs font-medium">AI Result - Nutritional data not verified. Please confirm with manufacturer.</span>
-                </div>
-              )}
+                  <span className="text-xs font-medium">
+                    {formula.dataOrigin === "ai" ? "AI-generated result. " : ""}
+                    {formula.manufacturerReference?.nutritionChecked
+                      ? "Calorie density, protein, fiber, and osmolality source-checked. Confirm with the current product label and care team."
+                      : "Nutritional data not verified. Confirm with the product label and care team."}
+                  </span>
+              </div>
               <div className="flex justify-between items-start">
                 <div>
                   <CardTitle className="text-lg">{formula.name}</CardTitle>
@@ -244,6 +256,26 @@ export function FormulaSearch({ onFormulaSelect, sessionId }: FormulaSearchProps
             </CardHeader>
             <CardContent className="space-y-3">
               <p className="text-sm text-gray-700 dark:text-gray-300">{formula.description}</p>
+              <div className="text-xs text-gray-600 dark:text-gray-300 space-y-1">
+                {formula.manufacturerReference ? (
+                  <>
+                    {formula.manufacturerReference.url ? (
+                      <a href={formula.manufacturerReference.url} target="_blank" rel="noopener noreferrer" className="text-blue-700 dark:text-blue-300 underline">
+                        Nutrition source: {formula.manufacturerReference.label}
+                      </a>
+                    ) : (
+                      <p className="font-medium">{formula.manufacturerReference.label}</p>
+                    )}
+                    {formula.manufacturerReference.documentUrl && (
+                      <p><a href={formula.manufacturerReference.documentUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 dark:text-blue-300 underline">Manufacturer nutrition sheet (PDF)</a></p>
+                    )}
+                    <p>{formula.manufacturerReference.note || "Stored values have not been reconciled with this reference."}</p>
+                    {formula.manufacturerReference.checkedAt && <p>Source review: {formula.manufacturerReference.checkedAt}</p>}
+                  </>
+                ) : (
+                  <p>{formula.dataOrigin === "ai" ? "No cited source supplied by the AI." : "No source recorded for this catalog entry."}</p>
+                )}
+              </div>
 
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>

@@ -20,6 +20,15 @@ interface Formula {
   fiberContent?: string
   specialFeatures?: string[]
   verified?: boolean
+  dataOrigin?: "catalog" | "ai"
+  manufacturerReference?: {
+    label: string
+    url?: string
+    documentUrl?: string
+    checkedAt?: string
+    note?: string
+    nutritionChecked?: boolean
+  }
 }
 
 interface CalculatorProps {
@@ -218,22 +227,42 @@ export function Calculator({ onCalculationChange, selectedFormula, onFormulaSele
   return (
     <div className="space-y-6 max-w-md mx-auto">
       {selectedFormula && (
-        <Card className={selectedFormula.verified === false ? "bg-amber-50 dark:bg-amber-900/20 border-amber-300 dark:border-amber-700" : "bg-green-50 dark:bg-green-900/20"}>
+        <Card className="bg-amber-50 dark:bg-amber-900/20 border-amber-300 dark:border-amber-700">
           <CardHeader className="pb-3">
-            <CardTitle className={`flex items-center text-sm ${selectedFormula.verified === false ? "text-amber-900 dark:text-amber-100" : "text-green-900 dark:text-green-100"}`}>
+            <CardTitle className="flex items-center text-sm text-amber-900 dark:text-amber-100">
               <FlaskConical className="h-4 w-4 mr-2" />
               Formula Selected: {selectedFormula.name}
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-0 space-y-1">
-            <div className={`text-xs ${selectedFormula.verified === false ? "text-amber-800 dark:text-amber-200" : "text-green-800 dark:text-green-200"}`}>
+            <div className="text-xs text-amber-800 dark:text-amber-200">
               {selectedFormula.brand} • {selectedFormula.caloriesPerMl} cal/mL
             </div>
-            {selectedFormula.verified === false && (
-              <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-400">
+            <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-400">
                 <AlertTriangle className="h-3 w-3" />
-                <span className="text-xs">Unverified - please confirm nutritional data with manufacturer.</span>
+                <span className="text-xs">
+                  {selectedFormula.manufacturerReference?.nutritionChecked
+                    ? "Calorie density, protein, fiber, and osmolality source-checked. Confirm with the current product label and care team."
+                    : "Nutritional data not verified. Confirm with the product label and care team."}
+                </span>
+            </div>
+            {selectedFormula.manufacturerReference ? (
+              <div className="text-xs space-y-1">
+                {selectedFormula.manufacturerReference.url ? (
+                  <a href={selectedFormula.manufacturerReference.url} target="_blank" rel="noopener noreferrer" className="text-blue-700 dark:text-blue-300 underline">
+                    Nutrition source: {selectedFormula.manufacturerReference.label}
+                  </a>
+                ) : (
+                  <p className="font-medium">{selectedFormula.manufacturerReference.label}</p>
+                )}
+                {selectedFormula.manufacturerReference.documentUrl && (
+                  <p><a href={selectedFormula.manufacturerReference.documentUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 dark:text-blue-300 underline">Manufacturer nutrition sheet (PDF)</a></p>
+                )}
+                <p>{selectedFormula.manufacturerReference.note || "Stored values have not been reconciled with this reference."}</p>
+                {selectedFormula.manufacturerReference.checkedAt && <p>Source review: {selectedFormula.manufacturerReference.checkedAt}</p>}
               </div>
+            ) : (
+              <p className="text-xs">No cited source recorded for this result.</p>
             )}
           </CardContent>
         </Card>

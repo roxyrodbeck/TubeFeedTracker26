@@ -19,6 +19,15 @@ interface Formula {
   fiberContent?: string
   specialFeatures?: string[]
   verified?: boolean
+  dataOrigin?: "catalog" | "ai"
+  manufacturerReference?: {
+    label: string
+    url?: string
+    documentUrl?: string
+    checkedAt?: string
+    note?: string
+    nutritionChecked?: boolean
+  }
 }
 
 interface MainTabsProps {

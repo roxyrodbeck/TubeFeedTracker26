@@ -30,37 +30,37 @@ const FormulaSchema = z.object({
 const ENTERAL_FORMULAS = [
   // ===== KATE FARMS (Plant-based) =====
   {
-    name: "Kate Farms Standard 1.0",
+    name: "Kate Farms Standard 1.0 Plain",
     brand: "Kate Farms",
     caloriesPerMl: 1.0,
-    proteinPerMl: 0.035,
-    description: "Plant-based, organic enteral formula with pea protein",
-    indications: ["General nutrition", "Plant-based nutrition", "Dairy intolerance"],
-    osmolality: 375,
-    fiberContent: "7g per 325mL",
-    specialFeatures: ["Plant-based", "Organic", "Non-GMO", "Dairy-free", "Soy-free"],
+    proteinPerMl: 0.049,
+    description: "US Plain plant-based organic formula with pea protein, for oral or tube feeding.",
+    indications: ["Inadequate intake or increased needs", "Intolerance to other formulas", "Sole-source or supplemental nutrition"],
+    osmolality: 320,
+    fiberContent: "6 g per 325 mL",
+    specialFeatures: ["Plant-based", "Organic", "Pea protein", "Plain flavor"],
   },
   {
-    name: "Kate Farms Standard 1.5",
+    name: "Kate Farms Standard 1.4 Plain",
     brand: "Kate Farms",
-    caloriesPerMl: 1.5,
-    proteinPerMl: 0.045,
-    description: "Higher calorie plant-based enteral formula",
-    indications: ["Increased caloric needs", "Fluid restriction", "Weight gain"],
-    osmolality: 490,
-    fiberContent: "7g per 325mL",
-    specialFeatures: ["Plant-based", "High calorie", "Organic", "Dairy-free"],
+    caloriesPerMl: 1.4,
+    proteinPerMl: 0.062,
+    description: "US Plain calorically dense plant-based organic formula with pea protein, for oral or tube feeding.",
+    indications: ["Inadequate intake or increased needs", "Involuntary weight loss", "Intolerance to other formulas"],
+    osmolality: 410,
+    fiberContent: "5 g per 325 mL",
+    specialFeatures: ["Plant-based", "Organic", "Pea protein", "Plain flavor"],
   },
   {
-    name: "Kate Farms Peptide 1.5",
+    name: "Kate Farms Peptide 1.5 Plain",
     brand: "Kate Farms",
     caloriesPerMl: 1.5,
-    proteinPerMl: 0.056,
-    description: "Plant-based peptide formula for enhanced absorption",
-    indications: ["Malabsorption", "GI compromise", "Critical care"],
-    osmolality: 450,
-    fiberContent: "Fiber-free",
-    specialFeatures: ["Plant-based peptides", "Easy absorption", "Organic"],
+    proteinPerMl: 0.074,
+    description: "US Plain plant-based organic peptide formula with hydrolyzed pea protein, for oral or tube feeding.",
+    indications: ["Impaired GI function or intolerance to other formulas", "Malabsorption", "Shortened feeding schedule or volume restriction"],
+    osmolality: 470,
+    fiberContent: "5 g per 325 mL",
+    specialFeatures: ["Plant-based", "Organic", "Hydrolyzed pea protein", "Plain flavor"],
   },
 
   // ===== COMPLEAT (Whole Food) =====
@@ -704,6 +704,139 @@ const ENTERAL_FORMULAS = [
   },
 ]
 
+const MANUFACTURER_REFERENCES: Record<string, {
+  label: string
+  url?: string
+  documentUrl?: string
+  checkedAt: string
+  note: string
+  nutritionChecked?: boolean
+}> = {
+  "Kate Farms Standard 1.0 Plain": {
+    "label": "Kate Farms Standard 1.0 Plain (US)",
+    "checkedAt": "2026-12-06",
+    "note": "Plain formula. Calorie density, protein, fiber, and osmolality checked against the manufacturer sheet. Protein uses the published 49 g/L; fiber uses the 325 mL carton.",
+    "url": "https://katefarmsmedical.com/products/standard-1-0-plain/",
+    "documentUrl": "https://a.storyblok.com/f/291244382230735/1101580x1101580/c328b1ce42/kate-farms-standard-1-0-plain-product-detail-sheet.pdf",
+    "nutritionChecked": true
+  },
+  "Kate Farms Standard 1.4 Plain": {
+    "label": "Kate Farms Standard 1.4 Plain (US)",
+    "checkedAt": "2026-12-06",
+    "note": "Replaces the incorrect Standard 1.5 entry. Plain formula. Calorie density, protein, fiber, and osmolality checked against the manufacturer sheet. Protein uses the published 62 g/L; fiber uses the 325 mL carton.",
+    "url": "https://katefarmsmedical.com/products/standard-1-4-plain/",
+    "documentUrl": "https://a.storyblok.com/f/291244382230735/885075x885075/d2e1843f9c/kate-farms-standard-1-4-plain-product-detail-sheet.pdf",
+    "nutritionChecked": true
+  },
+  "Kate Farms Peptide 1.5 Plain": {
+    "label": "Kate Farms Peptide 1.5 Plain (US)",
+    "checkedAt": "2026-12-06",
+    "note": "Plain formula. Uses the specified 1.5 cal/mL density and published 74 g protein/L. The nutrition table separately lists 500 kcal per 325 mL (1538 kcal/L). Check the package and care-team instructions when using calorie totals. Fiber is 5 g per 325 mL; osmolality is 470 mOsm/kg.",
+    "url": "https://katefarmsmedical.com/products/peptide-1-5-plain/",
+    "documentUrl": "https://a.storyblok.com/f/291244382230735/1037132x1037132/6c4fe49f3a/pds_adultpeptide1-5plain_041725_us-p15-00004_tetra-only_digital.pdf",
+    "nutritionChecked": true
+  },
+  "Compleat Pediatric": {
+    "label": "Compleat Pediatric Original 1.0 (US)",
+    "checkedAt": "2026-12-06",
+    "note": "US Original 1.0, unflavored. Do not confuse with Standard, Peptide, or Organic Blends versions. Stored nutrition values still need reconciliation.",
+    "url": "https://www.nestlemedicalhub.com/products/compleat-pediatric"
+  },
+  "Compleat": {
+    "label": "Compleat Original 1.0 (US)",
+    "checkedAt": "2026-12-06",
+    "note": "US Original 1.0, unflavored. Manufacturer nutrition differs from stored catalog values; reconciliation is pending.",
+    "url": "https://www.nestlemedicalhub.com/products/compleat"
+  },
+  "Compleat Plus": {
+    "label": "Exact US source not established",
+    "checkedAt": "2026-12-06",
+    "note": "No exact US manufacturer nutrition source found for Compleat Plus 1.2. Do not substitute Original 1.5 or Organic Blends 1.2 without identifying the intended product."
+  },
+  "Elecare Jr.": {
+    "label": "Abbott EleCare Jr (US)",
+    "checkedAt": "2026-12-06",
+    "note": "Powder. The source includes powder and prepared-liquid tables and different flavors. Match the prescribed preparation before comparing per-mL values; stored values are not reconciled.",
+    "url": "https://www.abbottnutrition.com/our-products/elecare-jr"
+  },
+  "Elecare": {
+    "label": "Abbott EleCare for Infants (US)",
+    "checkedAt": "2026-12-06",
+    "note": "Infant powder, distinct from EleCare Jr. Nutrition depends on preparation. The stored 1.0 cal/mL must not be assumed to describe standard infant preparation; reconciliation is pending.",
+    "url": "https://www.abbottnutrition.com/our-products/elecare-for-infants"
+  },
+  "Jevity 1.0": {
+    "label": "Abbott Jevity 1.0 Cal — US 2024–2025 guide, PDF page 67",
+    "checkedAt": "2026-12-06",
+    "note": "Dated manufacturer nutrition reference. Product availability and current label must be confirmed; stored values are not reconciled.",
+    "url": "https://www.abbottnutrition.com/content/dam/an/abbottnutrition/pdf/product-guides/2025%20Abbott%20Nutrition%20Adult%20Product%20Reference.pdf#page=67"
+  },
+  "Jevity 1.2": {
+    "label": "Abbott Jevity 1.2 Cal (US)",
+    "checkedAt": "2026-12-06",
+    "note": "Select the matching container size in the nutrition table. Protein and fiber differ from stored catalog values; reconciliation is pending.",
+    "url": "https://www.abbottnutrition.com/our-products/jevity-1_2-cal"
+  },
+  "Jevity 1.5": {
+    "label": "Abbott Jevity 1.5 Cal (US)",
+    "checkedAt": "2026-12-06",
+    "note": "Select the matching container size in the nutrition table. Stored values, including protein and fiber, are not reconciled.",
+    "url": "https://www.abbottnutrition.com/our-products/jevity-1_5-cal"
+  },
+  "Osmolite 1.0": {
+    "label": "Abbott Osmolite 1.0 Cal — US 2021–2022 guide, PDF page 133",
+    "checkedAt": "2026-12-06",
+    "note": "Historical manufacturer nutrition reference. It does not establish current availability or that the stored values are current. Reconciliation is pending.",
+    "url": "https://www.abbottnutrition.com/content/dam/an/abbottnutrition/pdf/product-guides/Adult%20Nutrition%20Product%20Guide.pdf#page=133"
+  },
+  "Osmolite 1.2": {
+    "label": "Abbott Osmolite 1.2 Cal (US)",
+    "checkedAt": "2026-12-06",
+    "note": "US product nutrition table. The published protein value differs from the catalog; reconciliation is pending.",
+    "url": "https://www.abbottnutrition.com/our-products/osmolite-1_2-cal"
+  },
+  "Osmolite 1.5": {
+    "label": "Abbott Osmolite 1.5 Cal (US)",
+    "checkedAt": "2026-12-06",
+    "note": "US product nutrition table. Stored values and descriptive claims are not reconciled.",
+    "url": "https://www.abbottnutrition.com/our-products/osmolite-1_5-cal"
+  },
+  "Glucerna 1.0": {
+    "label": "Abbott Glucerna 1.0 Cal — US 2024–2025 guide, PDF page 49",
+    "checkedAt": "2026-12-06",
+    "note": "Dated manufacturer nutrition reference. Match flavor and serving size, confirm current product availability, and reconcile stored values before use.",
+    "url": "https://www.abbottnutrition.com/content/dam/an/abbottnutrition/pdf/product-guides/2025%20Abbott%20Nutrition%20Adult%20Product%20Reference.pdf#page=49"
+  },
+  "Glucerna 1.5": {
+    "label": "Abbott Glucerna 1.5 Cal (US)",
+    "checkedAt": "2026-12-06",
+    "note": "Select the matching container size in the nutrition table. Stored protein and other nutrition fields are not reconciled.",
+    "url": "https://www.abbottnutrition.com/our-products/glucerna-1_5-cal"
+  },
+  "Pulmocare": {
+    "label": "Abbott Pulmocare — US 2021–2022 guide, PDF page 203",
+    "checkedAt": "2026-12-06",
+    "note": "Historical manufacturer nutrition reference. It does not establish current availability or that the stored values are current. Reconciliation is pending.",
+    "url": "https://www.abbottnutrition.com/content/dam/an/abbottnutrition/pdf/product-guides/Adult%20Nutrition%20Product%20Guide.pdf#page=203"
+  },
+  "Nepro": {
+    "label": "Abbott Nepro with CARBSTEADY (US)",
+    "checkedAt": "2026-12-06",
+    "note": "US Nepro with CARBSTEADY, including 420 kcal per 237 mL. Stored 2.0 cal/mL and fiber-free values do not match this version; reconciliation is pending.",
+    "url": "https://www.abbottnutrition.com/our-products/nepro-with-carbsteady"
+  },
+  "Nepro ML": {
+    "label": "Exact US source not established",
+    "checkedAt": "2026-12-06",
+    "note": "No exact US manufacturer nutrition source found for Nepro ML. Do not substitute Nepro with CARBSTEADY or a non-US low-protein product."
+  },
+  "Hepatic-Aid": {
+    "label": "Exact US source not established",
+    "checkedAt": "2026-12-06",
+    "note": "No current exact US manufacturer nutrition source established for this entry. Its identity, manufacturer, and availability need confirmation before assigning a source."
+  }
+}
+
 // Build a compact text representation of the formula database for the AI prompt
 function buildFormulaDatabaseContext(): string {
   return ENTERAL_FORMULAS.map(
@@ -792,8 +925,13 @@ export async function POST(request: Request) {
         outcome = "success"
         span.setAttribute("search.result_count", localResults.length)
         console.log("✅ Local DB match, found:", localResults.length, "formulas")
-        const verified = localResults.map((f) => ({ ...f, verified: true }))
-        return Response.json({ formulas: verified })
+        const formulas = localResults.map((f) => ({
+          ...f,
+          verified: false,
+          dataOrigin: "catalog",
+          manufacturerReference: MANUFACTURER_REFERENCES[f.name],
+        }))
+        return Response.json({ formulas })
       }
 
       // Step 2: No local results — try OpenAI for broader web knowledge
@@ -811,11 +949,11 @@ export async function POST(request: Request) {
             maxRetries: 1,
           })
 
-          const webResults = (object.formulas || []).map((f) => ({ ...f, verified: false }))
+          const webResults = (object.formulas || []).map((f) => ({ ...f, verified: false, dataOrigin: "ai" }))
           outcome = webResults.length > 0 ? "success" : "no_results"
           aiSpan.setAttribute("search.result_count", webResults.length)
           span.setAttribute("search.result_count", webResults.length)
-          console.log("✅ AI web search found:", webResults.length, "formulas")
+          console.log("AI-generated matches:", webResults.length, "formulas")
           return Response.json({ formulas: webResults })
         } catch (error) {
           outcome = "ai_error"
